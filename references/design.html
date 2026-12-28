@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>界面设计正反例手册</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:4vw;max-width:1120px;background:#f7f6f1;color:#203630;font:16px/1.6 system-ui}h1{font-size:clamp(30px,5vw,56px);letter-spacing:-.05em;margin:0}nav{display:flex;flex-wrap:wrap;gap:10px 22px}a{color:inherit;text-underline-offset:5px}h2{margin:64px 0 0;border-top:2px solid;padding-top:14px}article{padding:24px 0;border-bottom:1px solid #ccd1c9;break-inside:avoid}h3,p{margin:0 0 14px}small,p{color:#57675e}em{font:normal 16px monospace;color:#947049;margin-right:12px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}section{background:white;padding:18px;display:flex;flex-direction:column;gap:12px}label{font-weight:650;font-size:13px;color:#ab4936}section+section label{color:#12714e}.sample{margin:auto;width:min(100%,350px);padding:14px 0;font-size:14px}.sample>*+*{margin-top:10px}b{display:block;font-size:19px}small{display:block;font-size:13px}.row{display:flex;gap:6px;align-items:center}.row>*{flex:1;text-align:center}i,u,strong{display:block;text-align:center;padding:9px 5px;border-radius:4px;font-style:normal;text-decoration:none;font-weight:500}i{border:1px solid #ccd4ce}u{background:#edf6ef;box-shadow:inset 0 0 0 2px #236049}strong{background:#164c3c;color:white}.tag{display:inline-block;background:#f8eacb;color:#81541b;font-size:12px;padding:2px 7px;border-radius:3px}.box{padding:12px;border:1px solid #ced6d0;border-radius:7px}.art{display:block;width:100%;height:auto}.round *{border-radius:60px}.shadow>*{box-shadow:0 7px 14px #18232938}.glow{background:linear-gradient(110deg,#6b40fe,#008dce);box-shadow:0 0 16px #975dff99}.ref{max-width:350px;margin:12px auto 22px}.ref:before{content:'参考样式';font-size:12px}.editor b{font: bold 24px Georgia,serif;border-bottom:1px solid;padding:6px 0}.editor small{letter-spacing:2px;margin-top:5px}@media(max-width:700px){.pair{grid-template-columns:1fr}}@media print{nav{display:none}*{print-color-adjust:exact}h2{break-after:avoid;margin-top:10px}.pair{grid-template-columns:1fr 1fr}section{padding:8px}}
+</style>
+<h1>界面设计正反例手册</h1><p>以山间民宿预订为例，逐项对照 23 个设计判断。所有房源、价格与日期均为演示内容，界面为静态示意。</p><p><a href="colors.html">配色指南与网站案例 →</a></p><nav></nav><main></main>
+<script>
+const groups=['信息表达','布局与层级','视觉风格','交互设计','产品一致性','参考图驱动']
+const art='<svg class="art" viewBox="0 0 350 104" role="img" aria-label="山林中的木屋"><path fill="#dbe7df" d="M0 0h350v104H0z"/><circle fill="#f9d196" cx="263" cy="31" r="21"/><path fill="#97b8a7" d="M0 67L89 9 168 58 206 32 350 82V104H0"/><path fill="#447666" d="M0 34L164 88 350 39V104H0"/><path fill="#214c40" d="M0 77L350 91V104H0M34 90L53 27 72 90M70 90L84 48 98 90M285 99L303 31 321 99"/><path fill="#e7ad77" d="M131 89V62L155 41 180 62V89"/><path fill="#a96043" d="M180 62h53v27h-53"/><path fill="#293f37" d="M122 65L155 36H210L240 65H177L155 44 130 65M147 89V69H161V89"/><path fill="#ffe6ac" d="M190 70h12v10h-12M210 70h12v10h-12"/></svg>'
+const title='<b>松林木屋</b>', meta='<small>整栋 · 2 人 · 1 张大床</small>',cta='<strong>查看可订日期</strong>',row=s=>'<div class="row">'+s+'</div>',box=s=>'<div class="box">'+s+'</div>',tag=s=>'<span class="tag">'+s+'</span>', dates=row('<i>周五 12 日</i><u>周六 13 日</u><i>周日 14 日</i>'), rooms=row('<i>大床房</i><i>双床房</i>'), base=title+meta+cta, editorial=(name,desc)=>'<div class="editor">'+art+'<b>'+name+'</b><small>'+desc+'</small></div>', ref=editorial('Forest / 松林','山间木屋 · 整栋')
+let n=0
+function group(k){document.querySelector('nav').innerHTML+='<a href="#g'+k+'">'+groups[k]+'</a>';document.querySelector('main').insertAdjacentHTML('beforeend','<h2 id="g'+k+'">'+groups[k]+'</h2>')}
+function pair(t,a,b,note,r=''){document.querySelector('main').insertAdjacentHTML('beforeend','<article><h3><em>'+String(++n).padStart(2,'0')+'</em>'+t+'</h3><p>'+note+'</p>'+ (r?'<div class="ref">'+r+'</div>':'')+'<div class="pair">'+[a,b].map((x,j)=>'<section><label>'+(j?'正例':'反例')+'</label><div class="sample">'+x+'</div></section>').join('')+'</div></article>')}
+group(0)
+pair('删掉重复说明',title+'<small>请点击下方的查看可订日期按钮，查看可以预订的日期。</small>'+cta,title+cta,'按钮已经说清了操作，省掉重复的引导语。')
+pair('删掉标题上方的空泛标签',tag('房源信息')+title+meta,title+meta,'房源名称本身就能标识内容。')
+pair('用画面交代空间关系','木屋在山坡上，左右都有树，背后是远山。'+title,art+title,'插画能直接展示环境布局。真实预订页应使用房源实拍图。')
+pair('写出用户的处境','<b>库存校验失败</b><small>错误码 ROOM_0</small><strong>确定</strong>','<b>周六的木屋已订满</b><small>周五和周日还有空房。</small><strong>查看附近日期</strong>','告诉用户发生了什么，以及还能怎么选。')
+pair('没有数据就不写数字',title+'<div>已有 9,862 人预订 · 99% 好评</div>'+cta,title+'<small>暂无住客评价</small>'+cta,'假设新房源还没有评价，虚构的热度会误导预订决策。')
+group(1)
+pair('让位置表达对应关系','<div>大床房　双床房</div><div>¥680　　¥520</div>',row('<div>大床房</div><b>¥680</b>')+row('<div>双床房</div><b>¥520</b>'),'每个房型与对应价格放在同一行，便于逐项比较。')
+pair('一屏突出一个主操作',title+row('<strong>收藏</strong><strong>分享</strong><strong>预订</strong>'),title+'<small>收藏　　分享</small><strong>预订木屋</strong>','预订页把最强的视觉对比留给预订。')
+pair('按内容主次分配面积',row(box('本次住宿<br>松林木屋')+box('停车<br>免费')+box('早餐<br>含双早')),box(title+'6 月 13 日入住 · 住 1 晚')+'<small>免费停车　·　含双早</small>','订单确认时，先让人看清预订的房源与日期。')
+const info=g=>'<div>入住</div><b style="margin-top:'+g+'px">6 月 13 日</b><div style="margin-top:24px">退房</div><b style="margin-top:'+g+'px">6 月 14 日</b>'
+pair('用间距分组',info(24),info(2),'缩短标签与日期的距离，保留入住和退房之间的留白。')
+pair('减少嵌套边框',box(box(title+box(meta))+cta),base,'同一组信息用对齐和字号区分层级即可。')
+group(2)
+pair('控制圆角','<div class="round">'+dates+cta+'</div>',dates+cta,'相邻的日期选项和按钮使用小圆角，边缘更容易对齐。')
+pair('平铺控件无需投影','<div class="shadow">'+rooms+cta+'</div>',rooms+cta,'同一平面上的控件用描边和填色就能区分。')
+pair('移除装饰性 Emoji','<b>🌲 松林木屋 🏡</b>'+meta+'<strong>✨ 查看可订日期 👉</strong>',base,'保留房源名称和操作动词，方便扫读。')
+pair('减少无功能装饰','<center>✦ ━━━ ✦ ━━━ ✦</center>'+title+meta+'<center>◆　◇　◆</center><strong class="glow">查看可订日期</strong>',base,'去掉花纹、渐变和发光，主按钮依然醒目。')
+group(3)
+pair('让可选项直接可见','<b>入住日期</b><i>请选择日期　　　　⌄</i>','<b>入住日期</b>'+dates,'只有三个候选日期时，平铺能让用户直接比较。')
+pair('区分可选、已选和订满',row('<i>12 日</i><i>13 日</i><i>14 日</i>')+'<small>已选 13 日，14 日已订满。</small>',row('<i>12 日<br>可选</i><u>13 日<br>✓ 已选</u><i style="background:#eee;color:#666"><s>14 日</s><br>订满</i>'),'把状态放回对应选项，文字和描边配合使用。')
+const order=title+'<small>6 月 13 日 · 1 晚 · 合计 ¥680</small>'
+pair('按钮写明操作结果',order+'<strong>确认</strong>',order+'<strong>支付 ¥680</strong>','点击即付款时，把动作和金额一起写清楚。')
+pair('减少操作前的阅读','<small>点击左边减少人数，右边增加人数。人数不能少于 1 人或超过 4 人。</small>'+row('<i>左</i><b>1</b><i>右</i>'),'<b>入住人数</b>'+row('<i style="color:#aaa;background:#eee">−</i><b>1 人</b><i>＋</i>')+'<small>最多 4 人</small>','用加减控件表达动作，达到下限时禁用减号，保留人数限制。')
+group(4)
+pair('让视觉语言呼应产品','<div style="background:#171332;color:#91faff;padding:18px;font-family:monospace;letter-spacing:3px">'+title+meta+'<strong class="glow">查看可订日期</strong></div>',art+base,'山居度假场景用自然景色和林木色调传达安静的氛围。')
+pair('标签留给例外信息',title+row(tag('大床')+tag('双早')+tag('停车')+tag('不可退款')),title+'<small>大床 · 双早 · 免费停车</small>'+tag('不可退款'),'常规配置并排陈列，让影响决策的限制更显眼。')
+pair('按使用场景组织页面','<b>自助入住</b>'+row(box('入住<br>指南')+box('房间<br>信息')+box('联系<br>管家')),'<small>自助入住 · 松林木屋</small><b>沿石阶上行，找 3 号门</b><div>到门口后，用订单中的门锁码开门。</div><strong>查看门锁码</strong><small>联系管家</small>','客人已经到店，优先展示找门、开门所需的信息。')
+group(5)
+pair('提取参考图的比例与排版',row('<div>'+art+'</div><div>湖畔小屋<br>湖边木屋 · 整栋</div>'),editorial('Lake / 湖畔','湖边木屋 · 整栋'),'观察参考中的通栏横图、大标题、细分隔线和紧凑的说明文字。沿用相同的阅读顺序。',ref)
+pair('把同一套风格用到不同内容',box(tag('入住须知')+row(box('入住<br>15:00')+box('退房<br>11:00'))),'<div class="editor"><b>Stay / 入住须知</b><small>入住　15:00 后</small><small>退房　11:00 前</small></div>','须知页沿用参考中的标题、细线和字距。时间信息直接列出即可，无需重复房源配图。',ref)
+</script></html>
