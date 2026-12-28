@@ -1,38 +1,68 @@
 # scene-web-design
 
-适用于支持 [Agent Skills](https://agentskills.io/) 规范的 AI 智能体，覆盖网页设计、前端实现与界面评审。根据用户要完成的任务组织信息，沿用项目的视觉体系，并在交付前检查布局、交互和可读性。
+给 AI 编程助手的网页设计技能。根据用户任务安排布局，沿用项目已有的视觉风格，并在交付前检查交互、可读性和移动端体验。
 
-例如，给已有的采购系统增加合同审阅页时，Skill 会保留现有字体、颜色和组件。法务需要核对条款时，优先考虑双栏比对。运营需要找出即将到期的合同时，优先考虑可筛选的表格和详情面板。
+## 复制给 Agent 安装
 
-## 安装
+把下面整段发给能访问终端和文件系统的 Agent。
 
-将仓库克隆到所用智能体的技能目录中，保留完整目录结构。
+```text
+请帮我安装 scene-web-design 网页设计技能。
+仓库地址：https://github.com/kinhxx/scene-web-design
 
-```sh
-# 在智能体的技能目录中执行
-git clone https://github.com/kinhxx/scene-web-design.git scene-web-design
+请识别你当前使用的客户端，按它支持的方式安装到我的个人技能目录，让其他项目也能使用。
+保留完整的 references/ 目录。如果已有同名技能，先检查本地修改，不要直接覆盖。
+安装后确认 SKILL.md 和 references/check.md 可读取，告诉我安装位置、是否需要重启，以及怎样调用。
 ```
 
-也可以下载 ZIP 并解压。确认目录结构为 `scene-web-design/SKILL.md`，并保留同级的 `references/`。若目标目录已存在，请先备份本地修改。
+## 命令行安装
 
-[SKILL.md](SKILL.md) 是通用入口。核心指令与参考资料不依赖特定模型、SDK 或 API。`agents/openai.yaml` 是可选的客户端配置，其他智能体可以忽略。
+有 Node.js 的用户也可以通过 [Skills CLI](https://github.com/vercel-labs/skills) 安装。任选一种即可。
 
-## 调用方式
+**交互式安装**　跟随提示选择客户端和安装范围。
 
-在智能体加载技能后，可直接用自然语言指定技能。自动匹配、安装位置和快捷命令取决于所用客户端。
+```sh
+npx skills add kinhxx/scene-web-design
+```
 
-> 使用 scene-web-design 设计项目管理页面，优先沿用已有组件、配色和交互习惯。
+**安装到当前项目**　以下命令同时为 Claude Code 和 Codex 安装。
+
+```sh
+npx skills add kinhxx/scene-web-design -a claude-code -a codex -y
+```
+
+**个人安装**　跨项目使用，按所用客户端选择一条。
+
+```sh
+# Claude Code
+npx skills add kinhxx/scene-web-design -a claude-code -g
+
+# Codex
+npx skills add kinhxx/scene-web-design -a codex -g
+```
 
 <details>
-<summary>Codex 安装与调用示例</summary>
+<summary>不用 Node.js，手动安装</summary>
+
+在 [Claude Code](https://code.claude.com/docs/en/skills) 本地环境中，可直接克隆到个人技能目录。
 
 ```sh
-git clone https://github.com/kinhxx/scene-web-design.git "${CODEX_HOME:-$HOME/.codex}/skills/scene-web-design"
+git clone https://github.com/kinhxx/scene-web-design.git ~/.claude/skills/scene-web-design
 ```
 
-在新会话中输入 `$scene-web-design` 可显式调用。
+其他支持 [Agent Skills](https://agentskills.io/) 的客户端可[下载 ZIP](https://github.com/kinhxx/scene-web-design/archive/refs/heads/main.zip)，解压后将文件夹改名为 `scene-web-design`，放入对应客户端的技能目录。确保 `SKILL.md` 位于该文件夹第一层，并保留 `references/`。
 
 </details>
+
+## 第一次使用
+
+在项目里打开新会话，试试这条只做评审的指令。
+
+```text
+请使用 scene-web-design 评审当前项目首页，找出最影响用户完成任务的三个问题，给出具体改法，先不要改代码。
+```
+
+也可以在 Claude Code 中输入 `/scene-web-design`，或在 Codex 中输入 `$scene-web-design`，后面接你的任务。
 
 ## 使用示例
 
@@ -47,10 +77,6 @@ git clone https://github.com/kinhxx/scene-web-design.git "${CODEX_HOME:-$HOME/.c
 **设计品牌网站**
 
 > 使用 scene-web-design 为一款桌面音箱设计产品页。首屏突出材料与轮廓，滚动时展示结构细节，减少动态效果时仍能看到完整内容。
-
-**只做评审**
-
-> 使用 scene-web-design 评审当前页面的视觉层级、移动端布局和键盘操作。按影响排序，给出修改建议，暂不改代码。
 
 ## 参考资料
 
