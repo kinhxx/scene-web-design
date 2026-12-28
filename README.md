@@ -78,7 +78,13 @@ git clone https://github.com/kinhxx/scene-web-design.git ~/.claude/skills/scene-
 
 > 使用 scene-web-design 为一款桌面音箱设计产品页。首屏突出材料与轮廓，滚动时展示结构细节，减少动态效果时仍能看到完整内容。
 
+**参考真实项目**
+
+> 使用 scene-web-design，先阅读 https://www.ag-grid.com/javascript-data-grid/row-selection-multi-row/ 中关于全选范围的说明，再设计库存表格的批量选择。说明筛选和翻页如何影响选择范围。
+
 ## 参考资料
+
+使用外部案例时，Agent 会先打开选定的项目链接，查看相关页面或官方文档，再说明借鉴了哪些细节。查看实时页面需要客户端支持联网和浏览。
 
 | 资料 | 用途 |
 | --- | --- |

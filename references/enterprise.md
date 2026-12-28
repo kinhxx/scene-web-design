@@ -1,5 +1,7 @@
 # 企业产品官方参考
 
+选定任务后，打开对应官方链接，阅读操作步骤、示例和限制，再决定界面如何呈现操作范围与结果。
+
 | 设计任务 | 官方资料 |
 | --- | --- |
 | 项目组合与负责人 | [Linear Initiatives](https://linear.app/docs/initiatives) · [Asana Portfolios](https://asana.com/features/goals-reporting/portfolios) |
