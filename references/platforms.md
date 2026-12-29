@@ -1,6 +1,6 @@
 # 平台与任务
 
-按运行环境选平台，再按用户目标选任务。打开所选原链接，核对相关章节。平台指南说明常用操作的预期，产品案例提供可借鉴的做法。
+按平台选择输入与导航惯例，再按任务选择操作方式。只读当前问题涉及的行。
 
 ## 平台决定输入、导航和空间
 
@@ -14,18 +14,26 @@
 | 电视 | 用方向键检查能否到达和离开每个区域 | 强化远距可读性，区分焦点和已选状态 | [Android TV 焦点](https://developer.android.com/design/ui/tv/guides/styles/focus-system) |
 | 终端与脚本 | 交互模式提供可发现的帮助和恢复路径。脚本模式用参数明确输入与范围，结果、诊断及退出状态分开 | 终端对齐列和单位，窄窗口保留标识。管道输出使用稳定格式，避免进度动画混入数据 | [命令行设计指南](https://clig.dev/) · [GitHub CLI 输出字段](https://cli.github.com/manual/gh_pr_list) |
 
-同一设备可能同时适用多条。例如平板浏览器里的编辑器需要保留网页导航与键盘焦点，同时适配触控和分屏。
+同一设备可能同时适用多条。例如平板浏览器里的编辑器既要支持浏览器返回与键盘焦点，也要适配触控和分屏。窗口变小时保留用户选中的文档和未提交修改。
 
 ## 任务决定主次和反馈
 
 | 用户当下的目标 | 决定结构的关键问题 | 参考 |
 | --- | --- | --- |
 | 查找、阅读、学习 | 用户需要定位某一节，还是连续阅读？前者强化检索、锚点与返回位置，后者控制行长、段落节奏与干扰 | [网页结构](https://www.w3.org/WAI/tutorials/page-structure/) · [字体与文字缩放](https://developer.apple.com/design/human-interface-guidelines/typography) |
-| 探索、比较、选择 | 哪些属性改变决定？同一基线比较，选项变化联动价格、限制和可用状态。品牌画面可主导探索阶段 | [视觉方向](styles.md) · [经典网站](examples.md) |
-| 填写、预订、提交 | 哪一步产生实际后果？事前展示对象、范围和成本，错误后保留输入并指向修正位置，超时先确认结果再重试 | [GOV.UK 校验](https://design-system.service.gov.uk/patterns/validation/) |
+| 探索、比较、选择 | 用户依据哪些属性做决定？同一基线比较，选项变化联动价格、限制和可用状态。品牌画面可主导探索阶段 | [视觉方向](styles.md) · [经典网站](examples.md) |
+| 填写、预订、提交 | 哪一步产生实际后果？提交前按需核对，错误后保留输入并指向修正位置，超时先确认结果再重试 | [提交前核对](https://design-system.service.gov.uk/patterns/check-answers/) · [GOV.UK 校验](https://design-system.service.gov.uk/patterns/validation/) |
 | 快速查询或转换 | 能否直接输入、得到结果、复制或导出？保留原输入和单位，次要设置按需展开。离线时标出仍可使用的功能 | [Google Maps 离线地图](https://support.google.com/maps/answer/6291838?hl=en) |
 | 持续编辑、创作 | 正在编辑哪个对象、使用哪个工具？让画布保持主导，区分撤销一步、恢复版本与另存副本 | [VS Code 命令面板](https://code.visualstudio.com/docs/editing/getting-started/userinterface) · [Blender 撤销历史](https://docs.blender.org/manual/en/latest/interface/undo_redo.html) · [Figma 版本](https://help.figma.com/hc/en-us/articles/360038006754-View-a-file-s-version-history) |
 | 批量处理、自动化、AI 协作 | 动作会影响哪些对象？可否预览、修改、终止、只重试失败部分？区分建议、已确认和实际执行 | [按操作查找官方案例](enterprise.md) |
+
+## 官方方案覆盖不到的操作
+
+先找项目中相邻任务如何处理，再参考执行相同操作的产品。只推导仍然缺少的行为。
+
+- **进入与判断**。用户从哪里进入？需要对照哪份内容？区分查看、选中和执行，确保作用对象可辨认。
+- **执行与反馈**。什么操作真正改变数据？依据接口返回更新状态。等待时间未知时说明正在做什么，可量化时再显示完成比例。
+- **恢复与退出**。中断后哪些输入、选择或进度仍然有效？根据实际能力提供取消、撤销或重试。恢复不确定时先查结果。
 
 ## 如何评估
 

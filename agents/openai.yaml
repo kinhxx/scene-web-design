@@ -1,6 +1,6 @@
 interface:
   display_name: "应用、网页与工具设计"
-  short_description: "根据任务与平台设计操作流程、界面和视觉层级，检查易用性与可访问性"
-  default_prompt: "请用 $scene-web-design 根据项目的目标平台与核心任务设计操作流程和界面，并在交付前自检。"
+  short_description: "按任务查阅官方示例与真实产品，设计操作流程、视觉层级并验证易用性"
+  default_prompt: "请用 $scene-web-design 设计当前功能，先看适用的官方示例与同类产品原页，再按项目约束调整，交付前自检。"
 policy:
   allow_implicit_invocation: true

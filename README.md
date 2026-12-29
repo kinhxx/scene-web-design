@@ -1,6 +1,6 @@
 # scene-web-design
 
-面向应用、网页和工具的设计技能。根据用户的任务、设备和输入方式设计操作流程，再确定布局、信息密度、颜色和动效。
+面向应用、网页和工具的 Agent Skill。设计前先看项目已有实现和官方示例，打开相关产品的实际页面，按用户任务调整布局、组件与交互。支持界面设计、代码实现和易用性评审。
 
 ## 复制给 Agent 安装
 
@@ -12,7 +12,7 @@
 
 请识别你当前使用的客户端，按它支持的方式安装到我的个人技能目录，让其他项目也能使用。
 保留完整的 references/ 目录。如果已有同名技能，先检查本地修改，不要直接覆盖。
-安装后确认 SKILL.md、references/platforms.md 和 references/check.md 可读取，告诉我安装位置、是否需要重启，以及怎样调用。
+安装后确认 SKILL.md 与其中引用的本地资料可读取，告诉我安装位置、是否需要重启，以及怎样调用。
 ```
 
 ## 命令行安装
@@ -64,6 +64,17 @@ git clone https://github.com/kinhxx/scene-web-design.git ~/.claude/skills/scene-
 
 也可以在 Claude Code 中输入 `/scene-web-design`，或在 Codex 中输入 `$scene-web-design`，后面接你的任务。
 
+## 它怎样选方案
+
+以“在 Vue 3 项目中增加一个分步申请表”为例。
+
+1. 查看项目现有表单封装、校验方式和 TDesign 版本。
+2. 打开 [TDesign 分步表单](https://tdesign.tencent.com/starter/vue-next/form/step) 和[示例源码](https://github.com/Tencent/tdesign-vue-next-starter/blob/develop/src/pages/form/step/index.vue)，核对步骤、字段校验、返回与完成反馈。
+3. 如果用户需要在提交前核对答案，再读 [GOV.UK 的核对页设计](https://design-system.service.gov.uk/patterns/check-answers/)，考虑如何修改单项并返回。
+4. 用项目真实字段和提交接口完成实现，检查验证失败后能否保留输入、修改后能否继续。
+
+也可以只借鉴设计。已有其他组件库的项目沿用当前技术栈。仅查看官方资料无需安装 TDesign 或 MCP。
+
 ## 使用示例
 
 **跨平台工具**
@@ -86,21 +97,24 @@ git clone https://github.com/kinhxx/scene-web-design.git ~/.claude/skills/scene-
 
 > 使用 scene-web-design 为一款桌面音箱设计产品页。首屏突出材料与轮廓，滚动时展示结构细节，减少动态效果时仍能看到完整内容。
 
-**参考真实项目**
+**按项目组件库开发**
 
-> 使用 scene-web-design，先阅读 https://www.ag-grid.com/javascript-data-grid/row-selection-multi-row/ 中关于全选范围的说明，再设计库存表格的批量选择。说明筛选和翻页如何影响选择范围。
+> 使用 scene-web-design 基于项目当前版本的 TDesign 官方示例实现批量上传。用户先选文件再统一提交，失败后可只重试失败项。
+
+> 使用 scene-web-design 参考 TDesign 的筛选列表和 AG Grid 的全选范围，沿用项目现有组件与品牌色，改进表格操作。
 
 ## 参考资料
 
-使用外部案例时，Agent 会先打开选定的项目链接，查看相关页面或官方文档，再说明借鉴了哪些细节。查看实时页面需要客户端支持联网和浏览。
+用户指定或实际采用的链接都需要打开原页。查看实时页面需要客户端支持浏览。离线时可使用用户提供的资料和下方手册。
 
 | 资料 | 用途 |
 | --- | --- |
 | [Skill 入口](SKILL.md) | 任务匹配、执行步骤和资料选择 |
+| [TDesign 接入指南](references/tdesign.md) | 官方页面模板、组件示例、各端依赖、主题变量及可选 MCP 配置 |
 | [平台与任务](references/platforms.md) | 手机、桌面、Web 和终端等环境下的操作逻辑与视觉取舍 |
 | [设计原则](references/principles.md) | 23 组设计判断与正反例 |
 | [共享主题](references/colors.md) | 4 套基础主题、颜色角色与对比关系 |
-| [经典网页](references/examples.md) | 页面结构、首屏色彩占比和 CSS 色值 |
+| [经典网页](references/examples.md) | 按设计问题查找原站与色彩样本 |
 | [视觉与动效](references/styles.md) | 8 个视觉方向及交互案例 |
 | [企业产品官方参考](references/enterprise.md) | 项目管理、AI 工作流、数据分析、文件管理与知识检索 |
 | [交付自检](references/check.md) | 按任务范围检查内容、状态、响应式布局与可访问性 |

@@ -1,13 +1,18 @@
 # 经典网页案例
 
-选定案例后，打开原站查看目标页面的实际布局和用色。下方色值是历史采样。只借鉴与目标有关的结构。用户已有参考图时，以用户提供的内容为先。
+按要解决的设计问题选站点，再进入具体页面。优先使用用户指定的参考。官网适合研究产品介绍，应用内行为应查看实际产品、交互演示或官方帮助。
+
+- 访问者怎样找到内容、完成办理？看 GOV.UK 的搜索入口和 [核对流程](https://design-system.service.gov.uk/patterns/check-answers/)。
+- 用户怎样从产品介绍过渡到试用或比较？看 Stripe 的演示与入口、Apple 的机型比较。
+- 信息如何随内容变化？看 Pentagram 的作品索引或 Airbnb Newsroom 的报道结构。
+- 需要研究实际工具操作时，转到 [平台与任务](platforms.md) 或 [企业操作案例](enterprise.md)。
 
 ## 结构参考
 
 - [GOV.UK](https://www.gov.uk/)　公共服务或搜索入口。把高频任务放进搜索区，靠输入框与背景的反差定位。绿色 Cookie 操作不作全站主色依据。
 - [NASA](https://www.nasa.gov/)　影像专题。深色导航衔接主视觉，白色标题与单一行动入口构成阅读顺序。
-- [Ant Design](https://ant.design/docs/spec/colors-cn)　多模块导航。选中项和链接使用同色层级，工作区留给正文、表单与审批内容。
-- [IBM Carbon](https://carbondesignsystem.com/elements/color/overview/)　密集工作区。用浅灰底和白色内容区区分层级，适合库存与监控信息分组。
+- [Ant Design](https://ant.design/docs/spec/colors-cn)　查看色彩规范页如何区分当前导航、可访问链接和阅读区。
+- [IBM Carbon](https://carbondesignsystem.com/elements/color/overview/)　查看色彩文档的中性底色和交互色。数据操作另查 [表格指南](https://carbondesignsystem.com/components/data-table/usage/)。
 - [Linear](https://linear.app/)　软件介绍。主动作与界面预览相邻。工作台可借鉴明度层级，避免把官网首屏搬进日常流程。
 - [Microsoft](https://www.microsoft.com/en-us/annualreports/ar2025/index.html)　年度汇报。封面负责识别报告，年度、正文与下载入口相邻，便于跨期查阅。
 - [Our World in Data](https://ourworldindata.org/)　数据研究。结论贴近图表，保留口径和来源。首页黄色横幅独立于数据配色。
@@ -19,24 +24,6 @@
 - [Patagonia](https://www.patagonia.com/)　户外品牌的内容参考。优先展示真实环境、难度和参与条件。
 - [Airbnb Newsroom](https://news.airbnb.com/)　新闻专题。图像与标题组成主报道，亮色操作引导阅读，次级报道沿用统一结构。
 
-## 颜色速查
+## 需要核对配色时
 
-2026-12-28 桌面首屏 1440 × 900。占比含画面和横幅，CSS 为文字及控件样本。完整色带见 [配色手册](colors.html)。
-
-| 网页 | 首屏面积前三位 | CSS 色值 |
-| --- | --- | --- |
-| GOV.UK | #1d70b8 48.68%、#f4f8fb 33.31%、#ffffff 14.13% | #ffffff #0b0c0c #0f7a52 #1a65a6 #000000 #1d70b8 #d2e2f1 |
-| NASA | #ffffff 20.11%、#000000 10.26%、#050405 5.21% | #ffffff #565c65 #1b1b1b #d83933 #000000 |
-| Ant Design | #ffffff 79.29%、#fafafa 13.04%、#1f1f1f 0.82% | #1677ff #ffffff #e6f4ff |
-| IBM Carbon | #ffffff 70.32%、#f4f4f4 26.43%、#e8e8e8 0.58% | #525252 #161616 #0f62fe |
-| Linear | #08090a 47%、#ffffff 7.88%、#1a1a1b 6.21% | #f7f8f8 #8a8f98 #282a30 #d0d6e0 #6f6e77 #08090a #e5e5e6 #ffffff #5e6ad2 |
-| Microsoft | #ffffff 49.03%、#e6e6e6 2.82%、#000000 0.66% | #262626 #000000 #0067b8 |
-| Our World in Data | #002147 30.21%、#ffffff 19.09%、#f7c020 14.59% | #1d3d63 #ffffff #426591 #dbe5f0 #002147 #112e4f #a4b6ca #ce261e #1059e5 |
-| Brittany Chiang | #0f172a 81.56%、#0f1931 0.77%、#0f182c 0.77% | #94a3b8 #e2e8f0 #64748b #0f172a #eab308 |
-| Josh Comeau | #ffffff 56.06%、#ddeef8 9.14%、#a0d4ee 8.81% | #0a0c10 #4242fa #e60067 #5a6072 |
-| Pentagram | #ffffff 46.93%、#c3c3c3 13.34%、#e1192b 8.69% | #1a1a1a #767676 #ffffff |
-| Stripe | #ffffff 69.56%、#40668d 0.73%、#533afd 0.72% | #000000 #061b31 #533afd #ffffff #81b81a #64748d |
-| Apple Mac | #ffffff 54.13%、#f5f5f7 39.86%、#e8e8ed 1.47% | #1d1d1f #b64400 #000000 #0066cc #ffffff |
-| Airbnb Newsroom | #ffffff 64.94%、#222222 0.61%、#dddddd 0.2% | #222222 #ffffff #000000 |
-
-重新取样时记录页面、视口和主题，排除维护页或未完成加载的内容。分开记录媒体用色和界面角色。
+[配色手册的原站色带](colors.html#research) 保存了 13 个桌面首屏的历史采样与 CSS 色值。摄影、横幅和产品封面可能占据大面积，选主题时优先查看导航、文字、背景和操作控件。需要当前数据时，打开实际页面，确认视口、主题和内容加载状态。
