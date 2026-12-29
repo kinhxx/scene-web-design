@@ -1,6 +1,6 @@
 interface:
-  display_name: "网页场景设计"
-  short_description: "为企业工作台、智能系统与品牌网页选择布局、用色及交互参考"
-  default_prompt: "请用 $scene-web-design 设计这个网页，沿用项目视觉风格，按核心任务安排布局并在交付前自检。"
+  display_name: "应用、网页与工具设计"
+  short_description: "根据任务与平台设计操作流程、界面和视觉层级，检查易用性与可访问性"
+  default_prompt: "请用 $scene-web-design 根据项目的目标平台与核心任务设计操作流程和界面，并在交付前自检。"
 policy:
   allow_implicit_invocation: true

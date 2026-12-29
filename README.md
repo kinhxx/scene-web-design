@@ -1,18 +1,18 @@
 # scene-web-design
 
-给 AI 编程助手的网页设计技能。根据用户任务安排布局，沿用项目已有的视觉风格，并在交付前检查交互、可读性和移动端体验。
+面向应用、网页和工具的设计技能。根据用户的任务、设备和输入方式设计操作流程，再确定布局、信息密度、颜色和动效。
 
 ## 复制给 Agent 安装
 
 把下面整段发给能访问终端和文件系统的 Agent。
 
 ```text
-请帮我安装 scene-web-design 网页设计技能。
+请帮我安装 scene-web-design 设计技能。
 仓库地址：https://github.com/kinhxx/scene-web-design
 
 请识别你当前使用的客户端，按它支持的方式安装到我的个人技能目录，让其他项目也能使用。
 保留完整的 references/ 目录。如果已有同名技能，先检查本地修改，不要直接覆盖。
-安装后确认 SKILL.md 和 references/check.md 可读取，告诉我安装位置、是否需要重启，以及怎样调用。
+安装后确认 SKILL.md、references/platforms.md 和 references/check.md 可读取，告诉我安装位置、是否需要重启，以及怎样调用。
 ```
 
 ## 命令行安装
@@ -66,6 +66,14 @@ git clone https://github.com/kinhxx/scene-web-design.git ~/.claude/skills/scene-
 
 ## 使用示例
 
+**跨平台工具**
+
+> 使用 scene-web-design 为图片裁剪工具设计手机和桌面两种操作方式。保留原图，允许用户调整选区、撤销误操作并导出副本。
+
+**命令行工具**
+
+> 使用 scene-web-design 评审一个批量图片转换命令。检查交互模式下如何预览输出路径，脚本模式下如何区分结果、错误和部分失败，并举例说明如何只重试失败文件。
+
 **改造已有系统**
 
 > 使用 scene-web-design 优化库存台账。沿用现有组件，让采购员能快速找出低于安全库存的物料，批量标记跟进。保留原有筛选条件。
@@ -89,6 +97,7 @@ git clone https://github.com/kinhxx/scene-web-design.git ~/.claude/skills/scene-
 | 资料 | 用途 |
 | --- | --- |
 | [Skill 入口](SKILL.md) | 任务匹配、执行步骤和资料选择 |
+| [平台与任务](references/platforms.md) | 手机、桌面、Web 和终端等环境下的操作逻辑与视觉取舍 |
 | [设计原则](references/principles.md) | 23 组设计判断与正反例 |
 | [共享主题](references/colors.md) | 4 套基础主题、颜色角色与对比关系 |
 | [经典网页](references/examples.md) | 页面结构、首屏色彩占比和 CSS 色值 |
